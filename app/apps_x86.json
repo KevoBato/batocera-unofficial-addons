@@ -414,6 +414,16 @@
       "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/firefox/firefox_uninstall.sh | bash"
     },
     {
+      "name": "Firewall",
+      "description": "Basic firewall: blocks new connections from the internet (IPv4 and IPv6), your local network keeps full access. Starts at boot.",
+      "categories": [
+        "System Utilities"
+      ],
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/firewall/firewall.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/firewall/firewall_uninstall.sh | bash",
+      "logo": "https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/main/firewall/extra/firewall-logo.png"
+    },
+    {
       "name": "Flathub",
       "description": "Browse different Flatpak applications.",
       "categories": [
