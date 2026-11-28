@@ -1,5 +1,5 @@
 {
-  "changelog": "- Added iso2zar - GUI tool to convert Xbox[360] .iso images directly into .zar format\n- Added chdress - GUI tool to convert any disc image to/from CHD format\n- Added npsget - Helper to download games, DLCs, updates, themes and avatars from NoPayStation\n- Added ps3i - Installer for .pkg PS3 games into RPCS3 with automatic shortcut creation\n- Added Prism Launcher - open source Minecraft launcher with mod management and multi-instance support\n- Added AzaharPlus - selectable 3DS emulator option alongside Azahar\n- Replaced StepMania with ITGMania - ITG-focused rhythm game with bundled songs\n- Desktop: wallpaper and icon layout now preserved on update\n- Desktop: improved DRL migration and palette support\n- NVIDIAPatch: fixed GLX chain on host\n- Amazon Luna: now runs in Google Chrome with controller support (fixes failed install)\n- YARG: fixed missing Ports logo",
+  "changelog": "- Fixed uninstallers: they now remove only what the add-on installed and keep your saves/settings (Windows freeware games, Everest, Input Leap, JDownloader, Flathub, Telegraf, Itch.io, F1, Prism Launcher, ITGMania, Sandtrix, WayVNC)\n- Uninstall now works for chdress, ps3i, RGSX, npsget and iso2zar\n- New: BUA Doctor on the main screen - finds and fixes broken add-ons (F1 desktops, services, emulators after a Batocera update, leftovers), backing up everything it changes\n- Added Riverhorse - PlayStation emulator, selectable alongside DuckStation for PlayStation games (Batocera 43 and 44)\n- x86-64-v3 Migration: adds V3 Migration to Ports - a controller menu for every step that can cancel a step and put back everything it changed\n- Added x86-64-v3 Migration - scans, backs up and integrates custom setups when moving a PC from the x86_64 (Xorg) image to x86-64-v3 (Wayland)\n- Desktop For Batocera: on Batocera 44+ (Wayland) installs the Light Desktop - taskbar, app menu, desktop icons, dark mode, opens with F1\n- Added KDE Plasma Desktop - full KDE Plasma 6 desktop for Batocera 44+ (Wayland), opens with F1",
   "apps": [
     {
       "name": "7zip",
@@ -119,6 +119,15 @@
       "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/azaharplus/azaharplus_uninstall.sh | bash"
     },
     {
+      "name": "Riverhorse",
+      "description": "Riverhorse PlayStation emulator - selectable alongside DuckStation in EmulationStation.",
+      "categories": [
+        "Game Utilities"
+      ],
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/riverhorse/riverhorse.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/riverhorse/riverhorse_uninstall.sh | bash"
+    },
+    {
       "name": "Bottles",
       "description": "Run Windows software on Linux",
       "categories": [
@@ -179,7 +188,7 @@
         "Game Utilities"
       ],
       "install": "curl -fsSL https://chdress.8101987.xyz/install.sh | sh",
-      "uninstall": "curl -Ls https://chdress.8101987.xyz/install_uninstall.sh | bash"
+      "uninstall": "curl -Ls https://chdress.8101987.xyz/uninstall.sh | bash"
     },
     {
       "name": "Chiaki",
@@ -279,13 +288,13 @@
       "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/desktop/desktop_uninstall.sh | bash"
     },
     {
-      "name": "Desktop For Batocera",
-      "description": "Desktop for batocera. (Native)",
+      "name": "Native Desktop",
+      "description": "Native desktop for Batocera. Auto-detects X11 vs Wayland and installs a taskbar, app menu, and desktop icons that open with F1.",
       "categories": [
         "System Utilities"
       ],
-      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/Desktop_for_Batocera/Install_Desktop.sh | bash",
-      "uninstall": "/userdata/system/configs/bat-drl/Remover_Desktop.sh"
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/native-desktop/native-desktop.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/native-desktop/native-desktop_uninstall.sh | bash"
     },
     {
       "name": "Disney Plus",
@@ -501,7 +510,7 @@
         "Game Utilities"
       ],
       "install": "curl -fsSL https://iso2zar.8101987.xyz | sh",
-      "uninstall": null
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/iso2zar/iso2zar_uninstall.sh | bash"
     },
     {
       "name": "Itch.io",
@@ -556,6 +565,34 @@
       ],
       "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/jellyfin-client/jellyfin-client.sh | bash",
       "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/jellyfin-client/jellyfin-client_uninstall.sh | bash"
+    },
+    {
+      "name": "KDE Plasma Desktop",
+      "description": "The full KDE Plasma 6 desktop for Batocera 44+ (Wayland). Opens with F1 like the old desktop, and from Ports. Needs about 8 GB.",
+      "categories": [
+        "System Utilities"
+      ],
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/kdeplasma/kdeplasma.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/kdeplasma/kdeplasma_uninstall.sh | bash",
+      "logo": "https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/main/kdeplasma/extra/kdeplasma-logo.png"
+    },
+    {
+      "name": "KytyPS5",
+      "description": "Experimental PS5 emulator - adds a PlayStation 5 system to EmulationStation.",
+      "categories": [
+        "Game Utilities"
+      ],
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/kytyps5/kytyps5.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/kytyps5/kytyps5_uninstall.sh | bash"
+    },
+    {
+      "name": "LocalSend",
+      "description": "Share files with nearby devices over your local network",
+      "categories": [
+        "System Utilities"
+      ],
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/localsend/localsend.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/localsend/localsend_uninstall.sh | bash"
     },
     {
       "name": "Luanti",
@@ -654,7 +691,7 @@
         "Game Utilities"
       ],
       "install": "curl -fsSL https://npsget.8101987.xyz | sh",
-      "uninstall": null
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/npsget/npsget_uninstall.sh | bash"
     },
     {
       "name": "NVIDIA Clocker",
@@ -780,7 +817,7 @@
         "Game Utilities"
       ],
       "install": "curl -fsSL https://ps3i.8101987.xyz/install.sh | sh",
-      "uninstall": "curl -Ls https://ps3i.8101987.xyz/install_uninstall.sh | bash"
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/ps3i/ps3i_uninstall.sh | bash"
     },
     {
       "name": "qBittorrent",
@@ -801,6 +838,15 @@
       "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/qga/qga_uninstall.sh | bash"
     },
     {
+      "name": "Quiver Launcher",
+      "description": "Launcher that installs and runs Windows and Linux apps and games, adding each one to a Quiver system in EmulationStation.",
+      "categories": [
+        "Game Utilities"
+      ],
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/quiverlauncher/quiverlauncher.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/quiverlauncher/quiverlauncher_uninstall.sh | bash"
+    },
+    {
       "name": "Raspberry Pi Imager",
       "description": "Flash OS images to USB and SD cards.",
       "categories": [
@@ -816,7 +862,17 @@
         "Game Utilities"
       ],
       "install": "curl -L bit.ly/rgsx-install | sh",
-      "uninstall": null
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/rgsx/rgsx_uninstall.sh | bash",
+      "logo": "https://raw.githubusercontent.com/RetroGameSets/RGSX/main/ports/images/RGSX.png"
+    },
+    {
+      "name": "RunImage Desktop",
+      "description": "RunImage-based desktop with overlay support",
+      "categories": [
+        "System Utilities"
+      ],
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/desktop/ri-desktop.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/desktop/ri-desktop_uninstall.sh | bash"
     },
     {
       "name": "Sandtrix",
@@ -1215,6 +1271,15 @@
       "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/wayvnc_headless/wayvnc_headless_uninstall.sh | bash"
     },
     {
+      "name": "x86-64-v3 Migration",
+      "description": "Move from the x86_64 image (Xorg) to x86-64-v3 (Wayland) and keep custom setups working: scan, back up, update, integrate. Run once before the update and once after.",
+      "categories": [
+        "System Utilities"
+      ],
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/v3-migrate/v3-migrate.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/v3-migrate/v3-migrate_uninstall.sh | bash"
+    },
+    {
       "name": "Xonotic",
       "description": "Fast-paced open-source arena shooter.",
       "categories": [
@@ -1267,6 +1332,15 @@
       ],
       "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/windows/zerok.sh | bash",
       "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/windows/zerok_uninstall.sh | bash"
+    },
+    {
+      "name": "Game Content Manager (GCM)",
+      "description": "Developer preview: manage game updates and DLC (Switch, PS4 and more) from the game menu. Batocera 44 x86_64.",
+      "categories": [
+        "Game Utilities"
+      ],
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/gcm/gcm.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/gcm/gcm_uninstall.sh | bash"
     }
   ]
 }
