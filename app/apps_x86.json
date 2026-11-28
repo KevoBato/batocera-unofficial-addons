@@ -586,6 +586,15 @@
       "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/kytyps5/kytyps5_uninstall.sh | bash"
     },
     {
+      "name": "LocalSend",
+      "description": "Share files with nearby devices over your local network",
+      "categories": [
+        "System Utilities"
+      ],
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/localsend/localsend.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/localsend/localsend_uninstall.sh | bash"
+    },
+    {
       "name": "Luanti",
       "description": "Voxel sandbox (Minecraft-like)",
       "categories": [
