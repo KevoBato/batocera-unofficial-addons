@@ -1244,6 +1244,15 @@
       "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/winemanager/winemanager_uninstall.sh | bash"
     },
     {
+      "name": "WinBoat",
+      "description": "Windows apps in their own windows, from a Windows VM in Docker (needs KVM)",
+      "categories": [
+        "System Utilities"
+      ],
+      "install": "curl -L https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/winboat/winboat.sh | bash",
+      "uninstall": "curl -Ls https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/refs/heads/main/winboat/winboat_uninstall.sh | bash"
+    },
+    {
       "name": "X11VNC",
       "description": "Remote control over VNC (X11)",
       "categories": [
